@@ -1,0 +1,266 @@
+/* style.css - Panel de Administración DIGITALITY */
+
+:root {
+    --gold: #D4AF37;
+    --gold-dark: #b8962d;
+    --black: #050505;
+    --dark-gray: #121212;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #0f0f0f;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.control-panel {
+    background: var(--dark-gray);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+h1 { 
+    color: var(--gold); 
+    font-size: 1.6rem; 
+    margin-bottom: 10px; 
+    text-transform: uppercase; 
+    letter-spacing: -0.5px; 
+}
+
+p { 
+    font-size: 0.85rem; 
+    opacity: 0.7; 
+    margin-bottom: 25px; 
+    line-height: 1.4; 
+}
+
+.input-row { 
+    display: flex; 
+    gap: 15px; 
+    margin-bottom: 20px; 
+    text-align: left; 
+}
+
+.input-group { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+label { 
+    font-size: 0.75rem; 
+    color: var(--gold); 
+    font-weight: 700; 
+    margin-bottom: 5px; 
+    text-transform: uppercase; 
+}
+
+input {
+    padding: 12px;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+input:focus { 
+    border-color: var(--gold); 
+    outline: none; 
+}
+
+.btn-generate {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-weight: 900;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+
+.btn-generate:hover { 
+    background: var(--gold-dark); 
+    transform: translateY(-1px); 
+}
+
+/* Recursos e imágenes ocultas del DOM */
+#qr-buffer, #logo-source { 
+    display: none; 
+}
+
+/* ==========================================
+   VISTA PREVIA DE TALONARIO / CHEQUERA PREMIUM 
+   ========================================== */
+.preview-title { 
+    color: var(--gold); 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    margin-bottom: 15px; 
+    letter-spacing: 1px; 
+}
+
+.ticket-container-preview {
+    width: 100%;
+    max-width: 600px;
+    background: #141414;
+    color: #fff;
+    /* MODIFICACIÓN: Redondeado asimétrico (0 arriba-izq, 12 arriba-der, 12 abajo-der, 0 abajo-izq) */
+    border-radius: 0px 12px 12px 0px; 
+    display: flex;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    overflow: hidden;
+    height: 155px;
+}
+
+/* Bloque A: Talón de Control de Taquilla (Se queda grapado) */
+.ticket-stub {
+    width: 110px;
+    background: #1e1e1e;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    position: relative;
+    /* MODIFICACIÓN: Forzamos bordes izquierdos planos para el engargolado del talonario */
+    border-radius: 0px !important; 
+}
+
+.ticket-stub-title { 
+    font-size: 0.6rem; 
+    font-weight: 900; 
+    color: #888; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+}
+
+.ticket-stub-event { 
+    font-size: 0.75rem; 
+    font-weight: 700; 
+    color: #fff; 
+    line-height: 1.2; 
+}
+
+.ticket-stub-folio { 
+    font-size: 1rem; 
+    font-weight: 900; 
+    font-family: monospace; 
+    color: var(--gold); 
+}
+
+/* Línea de Pre-corte de Imprenta */
+.ticket-perforation {
+    width: 2px;
+    border-left: 2px dashed var(--gold);
+    opacity: 0.6;
+    background: transparent;
+    height: 100%;
+}
+
+/* Bloque B: Cuerpo Principal Desprendible (Se lo lleva el aficionado) */
+.ticket-body {
+    flex: 1;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #161616 0%, #0c0c0c 100%);
+}
+
+.ticket-body-left {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    text-align: left;
+}
+
+.ticket-img-preview { 
+    width: 65px; 
+    height: 65px; 
+    object-fit: contain;
+}
+
+.ticket-text-content { 
+    max-width: 260px; 
+}
+
+.ticket-brand { 
+    font-size: 0.65rem; 
+    font-weight: 900; 
+    color: var(--gold); 
+    letter-spacing: 1px; 
+    text-transform: uppercase; 
+}
+
+.ticket-event { 
+    font-size: 1.2rem; 
+    font-weight: 900; 
+    margin: 2px 0 4px 0; 
+    text-transform: uppercase; 
+    color: var(--white); /* CORREGIDO: Sintaxis válida */
+    letter-spacing: -0.5px; 
+}
+
+.ticket-info { 
+    font-size: 0.6rem; 
+    color: #aaa; 
+    line-height: 1.4; 
+}
+
+/* Talón del Código QR (Extremo Derecho) */
+.ticket-body-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 90px;
+}
+
+.ticket-qr-placeholder { 
+    width: 75px; 
+    height: 75px; 
+    background: var(--white); /* CORREGIDO: Uso de variable nativa */
+    border-radius: 4px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 0.55rem; 
+    font-weight: 900; 
+    color: #000; 
+    margin-bottom: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.ticket-body-folio { 
+    font-size: 0.8rem; 
+    font-weight: 900; 
+    font-family: monospace; 
+    color: var(--gold); 
+}

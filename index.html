@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Boletos Físicos | DIGITALITY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Recurso de Imagen PNG nativo -->
+    <img id="logo-source" src="Gorilas.png" alt="Source Logo">
+
+    <div class="control-panel">
+        <h1>Generador Imprenta</h1>
+        <p>DIGITALITY Ticket Engine — Generación de planillas de alta resolución con incrustación de gráficos y códigos QR.</p>
+        
+        <div class="input-row">
+            <div class="input-group">
+                <label>Folio Inicial</label>
+                <input type="number" id="folioInicio" value="1" min="1">
+            </div>
+            <div class="input-group">
+                <label>Folio Final</label>
+                <input type="number" id="folioFin" value="20" min="1">
+            </div>
+        </div>
+
+        <button onclick="generarLotePDF()" class="btn-generate" id="btn-action">
+            Generar PDF con Escudo
+        </button>
+    </div>
+
+    <div class="preview-title">Vista Previa del Formato Chequera Real</div>
+    
+    <!-- ARQUITECTURA VISUAL DE LA CHEQUERA NUEVA -->
+    <div class="ticket-container-preview">
+        <!-- 1. El Talón que se queda el Club -->
+        <div class="ticket-stub">
+            <span class="ticket-stub-title">Talón Taquilla</span>
+            <div class="ticket-stub-event">Rifa Oficial<br>Medio Tiempo</div>
+            <div class="ticket-stub-folio">GOR-001</div>
+        </div>
+        
+        <!-- 2. Línea punteada de pre-corte -->
+        <div class="ticket-perforation"></div>
+        
+        <!-- 3. El Boleto Principal que se desprende -->
+        <div class="ticket-body">
+            <div class="ticket-body-left">
+                <img src="Gorilas.png" class="ticket-img-preview">
+                <div class="ticket-text-content">
+                    <span class="ticket-brand">Gorilas FC • Edición 10 Años</span>
+                    <div class="ticket-event">Acceso General</div>
+                    <div class="ticket-info">Boleto Físico de Entrada. Escanea este código QR desde tu celular para registrar tus datos y activar tu participación en la rifa.</div>
+                </div>
+            </div>
+            
+            <div class="ticket-body-right">
+                <div class="ticket-qr-placeholder">QR CODE</div>
+                <div class="ticket-body-folio">GOR-001</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qr-buffer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
